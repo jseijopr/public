@@ -165,6 +165,12 @@
     .slide,.progress,.dots button{transition:none}
     .slide.active .r{animation:none}
   }
+
+  /* lightbox (clic para ver la captura en grande) */
+  .lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    background:rgba(4,10,8,.92);backdrop-filter:blur(4px);padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 90px -20px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -235,18 +241,14 @@
           </div>
         </div>
 
-        <!-- ▼▼▼ SCREENSHOT 1 — reemplaza el bloque .ph por: <img src="captura-1.png" style="width:100%;border-radius:24px;display:block"> ▼▼▼ -->
+        <!-- SCREENSHOT 1: Wizard de Matrícula -->
         <div class="shot r">
-          <div class="frame phone">
-            <div class="ph">
-              <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-              <div class="lbl">📱 Wizard de Matrícula</div>
-              <div class="sub">Vista del padre en el celular — Paso 1 (Atleta) o Paso 4 (Pago).</div>
-              <div class="tag">Inserta captura aquí</div>
-            </div>
+          <div class="frame">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <img src="images/vista1.png" alt="Wizard de matrícula" class="zoomable"
+                 style="width:100%;display:block;border-radius:10px;cursor:zoom-in">
           </div>
         </div>
-        <!-- ▲▲▲ FIN SCREENSHOT 1 ▲▲▲ -->
 
       </div>
     </div>
@@ -256,19 +258,14 @@
   <section class="slide">
     <div class="inner">
       <div class="split">
-        <!-- ▼▼▼ SCREENSHOT 2 — reemplaza el bloque .ph por: <img src="captura-2.png" style="width:100%;border-radius:12px;display:block"> ▼▼▼ -->
+        <!-- SCREENSHOT 2: Panel del Club -->
         <div class="shot r">
           <div class="frame">
             <div class="bar"><i></i><i></i><i></i></div>
-            <div class="ph">
-              <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-              <div class="lbl">🖥️ Panel del Club</div>
-              <div class="sub">Pantalla "Matrícula" del administrador — pestañas Pendientes / Aprobadas / Rechazadas.</div>
-              <div class="tag">Inserta captura aquí</div>
-            </div>
+            <img src="images/vista2.png" alt="Panel del club — revisar matrículas" class="zoomable"
+                 style="width:100%;display:block;border-radius:10px;cursor:zoom-in">
           </div>
         </div>
-        <!-- ▲▲▲ FIN SCREENSHOT 2 ▲▲▲ -->
         <div>
           <div class="r"><span class="eyebrow">Control del club</span></div>
           <h2 class="r">Todo se aprueba desde un solo panel</h2>
@@ -297,19 +294,14 @@
             <div class="feat r"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span>Documentos y firmas listos ante reclamos de edad.</span></div>
           </div>
         </div>
-        <!-- ▼▼▼ SCREENSHOT 3 — reemplaza el bloque .ph por: <img src="captura-3.png" style="width:100%;border-radius:12px;display:block"> ▼▼▼ -->
+        <!-- SCREENSHOT 3: Auditoría de Edades -->
         <div class="shot r">
           <div class="frame">
             <div class="bar"><i></i><i></i><i></i></div>
-            <div class="ph">
-              <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-              <div class="lbl">🔍 Auditoría de Edades</div>
-              <div class="sub">Pantalla "Auditoría de Edades" o el detalle/historial de un jugador.</div>
-              <div class="tag">Inserta captura aquí</div>
-            </div>
+            <img src="images/vista3.png" alt="Auditoría de edades e historial del jugador" class="zoomable"
+                 style="width:100%;display:block;border-radius:10px;cursor:zoom-in">
           </div>
         </div>
-        <!-- ▲▲▲ FIN SCREENSHOT 3 ▲▲▲ -->
       </div>
     </div>
   </section>
@@ -371,6 +363,8 @@
   </div>
 </div>
 
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -414,6 +408,17 @@
   },{passive:true});
 
   go(0);
+})();
+
+// lightbox: clic en una captura la abre en grande, clic afuera o Esc la cierra
+(function(){
+  var lb=document.getElementById('lightbox'), img=document.getElementById('lightbox-img');
+  document.addEventListener('click',function(e){
+    var z=e.target.closest('.zoomable');
+    if(z){ img.src=z.src; img.alt=z.alt||''; lb.classList.add('open'); }
+    else if(e.target===lb || e.target===img){ lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
 })();
 </script>
 </body>
